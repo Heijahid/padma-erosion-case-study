@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padma Erosion Case Study: can past erosion predict the future?</title>
+<meta name="description" content="A test on 40 years of published Padma erosion data, with a browser tool to measure banklines from your own satellite images.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--ero:#b4452c;--acc2:#3f7f9c}@media(prefers-color-scheme:dark){:root{--ero:#ef8d74;--acc2:#7dbdd9}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+#stage{position:relative;overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:var(--bg)}#stage canvas{display:block;cursor:crosshair;touch-action:pan-x pan-y}
+.step{border-left:4px solid var(--acc);padding:4px 14px;margin:12px 0;font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body>
+<header><h1>Can past erosion predict the next ten years?</h1><p class="lead">A test on 40 years of published measurements from the Padma. The answer is mostly no.</p></header>
+<main>
+<section class="card"><h2>What the Padma did</h2><p>Erosion quadrupled between the first and third periods, then fell back to where it started. Accretion was larger than erosion in three of the four periods.</p>
+<p class="mute"><span class="sw" style="background:var(--ero)"></span>Erosion &nbsp; <span class="sw" style="background:var(--acc2)"></span>Accretion &nbsp; Hectares per year</p><div class="charts" id="charts"></div></section>
+<section class="card"><h2>Forecasting each period from the ones before it</h2><p>Each number is the predicted erosion rate divided by what was measured. 1.0 is perfect, and 4.0 means the forecast was four times too high.</p>
+<div class="scroll"><table><thead><tr><th>Site and period</th><th>Same as last period</th><th>Average so far</th><th>Straight-line trend</th></tr></thead><tbody id="hind"></tbody></table></div>
+<p style="margin-top:14px">In 1994–2005 the straight-line trend was almost exactly right. Ten years later the same method was nearly six times too high. One good forecast did not show that the method worked.</p>
+<p><b>What this means for a village:</b> a rate from old images is a reason to look closer, not a date. Measure again every year.</p></section>
+<section class="card"><h2>Measure a bankline yourself</h2><p>Load satellite images of one place from different years. They stay in your browser. NASA has <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/">14 dry-season images of the Padma, 1988 to 2018</a>.</p>
+<p class="mute">Landsat pixels are 30 m wide, so movement under about 60 m may only be blur.</p>
+<div class="fields"><label>Images <input type="file" id="files" accept="image/*" multiple></label><label>Distance between landmarks A and B (m) <input id="dist" type="number" min="1" step="any" placeholder="From Google Earth ruler"></label></div>
+<div id="work" hidden>
+<div class="fields" style="margin-top:14px"><label>Image <select id="img"></select></label><label>Year of this image <input id="year" type="number" min="1970" max="2100"></label><label>Transect <select id="tr"></select></label></div>
+<div class="row"><button id="addT">Add a transect</button><button id="undo">Undo last mark</button><button id="zin" aria-label="Zoom in">Zoom +</button><button id="zout" aria-label="Zoom out">Zoom −</button></div>
+<p class="step" id="step" role="status"></p><p class="err" id="err" role="alert"></p>
+<div id="stage"><canvas id="cv"></canvas></div>
+<h3>Distance from the asset to the bank (m)</h3><div class="scroll"><table><thead><tr><th>Transect</th><th>Year</th><th>Distance</th><th>Click was off the line by</th></tr></thead><tbody id="out"></tbody></table></div>
+<div class="row"><button class="main" id="csv">Download CSV</button><span class="mute">Opens in <a href="https://heijahid.github.io/bd-riverbank-erosion-forecast/">BD Riverbank Erosion Forecast</a></span></div></div></section>
+</main><footer>Padma figures: Quaestiones Geographicae (2018), Table 2. Meghna figures: Hasan, Zaman and Faridatul, Heliyon (2024). Full references in the README. Not for relocation, compensation or design decisions.</footer>
+<script src="assets/results.js"></script><script src="assets/geo.js"></script><script src="assets/app.js"></script></body></html>
